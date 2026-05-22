@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!-- saved from url=(0082)http://klasy.itmargen.com/Rok%202025_2026/4TF/t_prog/AD/DynamiczneTabeleListy.html -->
+<html lang="pl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamiczne Listy i Modele Danych</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f7f6;
+        }
+        header {
+            background-color: #2c3e50;
+            color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h1 { margin: 0; }
+        h2 {
+            color: #2980b9;
+            border-bottom: 2px solid #2980b9;
+            padding-bottom: 5px;
+            margin-top: 40px;
+        }
+        h3 { color: #16a085; }
+        .section {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        code {
+            background-color: #eee;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+        }
+        pre {
+            background-color: #2d3436;
+            color: #dfe6e9;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        .note {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffecb5;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .exercise {
+            background-color: #d1edda;
+            border-left: 5px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        b { color: #2c3e50; }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 10px; }
+    </style>
+<link id="chromealerabat-link" rel="stylesheet" type="text/css" href="chrome-extension://dacdinoicboceafielngnmjjplncljhj/content.css"></head>
+<body>
+
+<header>
+    <h1>Swing UI Designer: Listy i Modele</h1>
+    <p>Zarządzanie danymi w interfejsie użytkownika</p>
+</header>
+
+<div class="section">
+    <h2>1. Metoda: Praca z modelem (DefaultListModel)</h2>
+    <p>
+        W Swingu komponenty takie jak <code>JList</code> czy <code>JComboBox</code> działają w oparciu o architekturę <b>Model-Widok</b>. 
+        Sam komponent wizualny (Widok) odpowiada tylko za wyświetlanie, natomiast danymi zarządza <b>Model</b>.
+    </p>
+    
+    <h3>Dlaczego to ważne?</h3>
+    <p>
+        Jeśli chcesz dodać lub usunąć element z listy <code>JList</code> w trakcie działania programu, nie robisz tego bezpośrednio na komponencie. Musisz zmodyfikować model przypisany do tej listy.
+    </p>
+
+    <div class="note">
+        <b>Kluczowa klasa:</b> <code>DefaultListModel&lt;String&gt;</code> – to "kontener" na Twoje dane, który automatycznie powiadamia listę o konieczności odświeżenia widoku po dodaniu lub usunięciu elementu.
+    </div>
+</div>
+
+<div class="section">
+    <h2>2. Praktyka: Podpinanie modelu w IntelliJ</h2>
+    
+    <h3>Krok 1: Definicja pola</h3>
+    <p>W klasie Java musisz ręcznie zainicjalizować model i przypisać go do listy stworzonej w Designerze:</p>
+    
+<pre>private DefaultListModel&lt;String&gt; listModel;
+
+public MyForm() {
+    listModel = new DefaultListModel&lt;&gt;();
+    myJList.setModel(listModel); // Powiązanie modelu z komponentem wizualnym
+}
+</pre>
+
+    <h3>Krok 2: Obsługa akcji</h3>
+    <p>Aby dodać element wpisany w <code>JTextField</code> do listy, używamy metody <code>addElement()</code> na modelu:</p>
+<pre>addButton.addActionListener(e -&gt; {
+    String text = inputField.getText();
+    if (!text.isEmpty()) {
+        listModel.addElement(text);
+        inputField.setText(""); // Czyszczenie pola po dodaniu
+    }
+});
+</pre>
+</div>
+
+<div class="section">
+    <h2>3. Ćwiczenie: Dynamiczna Lista Zakupów</h2>
+    <div class="exercise">
+        <p><b>Cel:</b> Stworzenie aplikacji, która pozwala na dynamiczne dodawanie i usuwanie elementów z listy.</p>
+        <ol>
+            <li>Stwórz nową formę <b>GUI Form</b> o nazwie <code>ShoppingListApp</code>.</li>
+            <li>Dodaj <code>JTextField</code> (field name: <code>itemInput</code>).</li>
+            <li>Dodaj <code>JButton</code> (field name: <code>addButton</code>, text: "Dodaj").</li>
+            <li>Dodaj <code>JList</code> (field name: <code>itemsList</code>). <b>Wskazówka:</b> Umieść listę wewnątrz <code>JScrollPane</code>, aby można było ją przewijać.</li>
+            <li>Dodaj drugi <code>JButton</code> (field name: <code>deleteButton</code>, text: "Usuń zaznaczone").</li>
+            <li>W kodzie Java:
+                <ul>
+                    <li>Zainicjalizuj <code>DefaultListModel</code>.</li>
+                    <li>Zaprogramuj <code>addButton</code> tak, aby dodawał tekst z pola do modelu.</li>
+                    <li>Zaprogramuj <code>deleteButton</code>. Użyj: <code>listModel.remove(itemsList.getSelectedIndex());</code> (dodaj sprawdzenie, czy coś jest zaznaczone!).</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div class="section">
+    <h2>4. Zadanie Praktyczne: Menedżer Zadań (To-Do List)</h2>
+    <p>Wykorzystaj zdobytą wiedzę o modelach oraz walidacji z poprzedniej lekcji, aby stworzyć zaawansowany Menedżer Zadań.</p>
+    
+    <h3>Wymagania techniczne:</h3>
+    <ul>
+        <li><b>Funkcjonalność dodawania:</b> Użytkownik wpisuje treść zadania. Zadanie nie może być puste (wyświetl <code>JOptionPane</code> w przypadku błędu).</li>
+        <li><b>Licznik zadań:</b> Dodaj <code>JLabel</code>, która na bieżąco wyświetla informację: "Liczba zadań: X".</li>
+        <li><b>Usuwanie przez Double-Click:</b> Spróbuj dodać <code>MouseListener</code> do listy, aby usunąć element po dwukrotnym kliknięciu na niego.</li>
+        <li><b>Stylistyka:</b> Użyj layoutu <code>BorderLayout</code>. Pole wpisywania na górze (NORTH), lista na środku (CENTER), a przycisk usuwania na dole (SOUTH).</li>
+    </ul>
+
+    <div class="note">
+        <b>Podpowiedź do licznika:</b> Stwórz osobną metodę <code>updateCounter()</code>, którą będziesz wywoływać po każdym dodaniu lub usunięciu elementu z modelu: <code>label.setText("Zadań: " + listModel.getSize());</code>.
+    </div>
+</div>
+
+<div class="section">
+    <h2>5. Dodatkowe materiały wideo</h2>
+    <p>Obejrzyj, jak profesjonalnie zarządzać komponentami JList i modelami:</p>
+    <ul>
+        <li><a href="https://www.youtube.com/watch?v=KOI1WbkKUpQ">Praca z JList i DefaultListModel w Java Swing</a></li>
+        <li><a href="https://www.youtube.com/watch?v=M1BF8kFQV_0">Obsługa zdarzeń myszy (MouseListener)</a></li>
+    </ul>
+</div>
+
+
+</body></html>

@@ -1,0 +1,1 @@
+rootProject.name = "Swing_UI_Designer_Listy_Modele"
